@@ -1,7 +1,7 @@
-﻿namespace Api.Test.Service;
-
 using Api.DTOs;
 using Api.Service;
+
+namespace Api.Test.Service;
 
 public class CalificacionServiceTests
 {
@@ -42,7 +42,7 @@ public class CalificacionServiceTests
     public void CalcularNotaMinimaAprobacion_MenosDeTresCalificaciones_LanzaExcepcion(int cantidadCalificaciones)
     {
         var calificaciones = Enumerable
-            .Repeat(new Calificacion(5.8, 100/cantidadCalificaciones), cantidadCalificaciones)
+            .Repeat(new Calificacion(5.8, 100 / cantidadCalificaciones), cantidadCalificaciones)
             .ToList();
 
         var excepcion = Assert.Throws<CalificacionInvalidaException>(
