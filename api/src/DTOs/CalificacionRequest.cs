@@ -1,6 +1,6 @@
-namespace Api.DTOs;
-
 using System.ComponentModel.DataAnnotations;
+
+namespace Api.DTOs;
 
 public record Calificacion(
     [Required(ErrorMessage = "Campo obligatorio")]

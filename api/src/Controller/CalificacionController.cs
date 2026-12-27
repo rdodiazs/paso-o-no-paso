@@ -1,7 +1,7 @@
-namespace Api.Controller;
-
-using Api.Service;
 using Api.DTOs;
+using Api.Service;
+
+namespace Api.Controller;
 
 public static class CalificacionController
 {

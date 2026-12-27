@@ -1,6 +1,6 @@
-namespace Api.Service;
-
 using Api.DTOs;
+
+namespace Api.Service;
 
 public static class CalificacionService
 {
@@ -8,23 +8,23 @@ public static class CalificacionService
     {
         ArgumentNullException.ThrowIfNull(calificaciones);
 
-        if(calificaciones.Count == 0)
+        if (calificaciones.Count == 0)
         {
             throw new CalificacionInvalidaException(MotivoCalificacionInvalida.ListaVacia);
         }
 
-        if(calificaciones.Count < 3)
+        if (calificaciones.Count < 3)
         {
             throw new CalificacionInvalidaException(MotivoCalificacionInvalida.CantidadDeNotasInsuficiente);
         }
 
-        if(calificaciones.Sum(calificacion => calificacion.Porcentaje) != 100)
+        if (calificaciones.Sum(calificacion => calificacion.Porcentaje) != 100)
         {
             throw new CalificacionInvalidaException(MotivoCalificacionInvalida.PorcentajesNoSuman100);
         }
 
-        double notaPresentacion = calificaciones.Sum(calificacion => calificacion.Nota!.Value * (calificacion.Porcentaje!.Value/100.0));
+        double notaPresentacion = calificaciones.Sum(calificacion => calificacion.Nota!.Value * (calificacion.Porcentaje!.Value / 100.0));
 
-        return (4.0 - (0.6*notaPresentacion))/0.4;
+        return (4.0 - (0.6 * notaPresentacion)) / 0.4;
     }
 }
