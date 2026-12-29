@@ -19,8 +19,8 @@ jobs:
     test-api:
         # La primera linea es para el evento 'push' y la segunda para 'pull_request'
         if: >-
-            (github.ref_name == "api" || github.ref_name == "dev" || github.ref_name == "main") ||
-            (github.base_ref == "api" || github.base_ref == "dev" || github.base_ref == "main")
+            (github.ref_name == 'api' || github.ref_name == 'dev' || github.ref_name == 'main') ||
+            (github.base_ref == 'api' || github.base_ref == 'dev' || github.base_ref == 'main')
 
         runs-on: ubuntu-latest
 
