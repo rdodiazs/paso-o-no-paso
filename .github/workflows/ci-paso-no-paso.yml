@@ -1,31 +1,51 @@
-# This is a basic workflow to help you get started with Actions
+name: CI de la plataforma
 
-name: CI
-
-# Controls when the workflow will run
 on:
-    # Triggers the workflow on push or pull request events but only for the "main" branch
     push:
-        branches: [ "main" ]
-    pull_request:
-        branches: [ "main" ]
+        branches: [ "main", "dev", "api" ]
+        paths-ignore:
+            - "README.md"
 
-    # Allows you to run this workflow manually from the Actions tab
+    pull_request:
+        branches: [ "main", "dev", "api" ]
+        paths-ignore:
+            - "README.md"
+
+    # Permite ejecutar el workflow de manera manual en Github (pestania 'Actions')
     workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-    # This workflow contains a single job called "build"
-    build:
-        # The type of runner that the job will run on
+    # 1er job: Compila y ejecuta las pruebas desarrolladas para la API
+    test-api:
+        # La primera linea es para el evento 'push' y la segunda para 'pull_request'
+        if: >-
+            (github.ref_name == 'api' || github.ref_name == 'dev' || github.ref_name == 'main') ||
+            (github.base_ref == 'api' || github.base_ref == 'dev' || github.base_ref == 'main')
+
         runs-on: ubuntu-latest
-        
-        # Steps represent a sequence of tasks that will be executed as part of the job
+
         steps:
-            # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-            - uses: actions/checkout@v4
+            - name: Clonar el codigo del repositorio
+              uses: actions/checkout@v7
+
+            - name: Configurar .NET
+              uses: actions/setup-dotnet@v6
+              with:
+                  global-json-file: ./api/global.json
             
-            # Runs a single command using the runners shell
-            - name: Run a one-line script
-              run: echo Hello, world!
+            - name: Restaurar dependencias API
+              working-directory: ./api
+              run: dotnet restore Api.slnx
+
+            - name: Verificar formato API
+              working-directory: ./api
+              run: dotnet format Api.slnx --verify-no-changes --no-restore
+
+            - name: Compilar API
+              working-directory: ./api
+              run: dotnet build Api.slnx --configuration Release --no-restore
+
+            - name: Ejecutar las pruebas de la API
+              working-directory: ./api
+              run: dotnet test Api.slnx --configuration Release --no-build
 
