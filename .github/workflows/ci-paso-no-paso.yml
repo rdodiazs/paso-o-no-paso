@@ -1,0 +1,51 @@
+name: CI de la plataforma
+
+on:
+    push:
+        branches: [ "main", "dev", "api" ]
+        paths-ignore:
+            - "README.md"
+
+    pull_request:
+        branches: [ "main", "dev", "api" ]
+        paths-ignore:
+            - "README.md"
+
+    # Permite ejecutar el workflow de manera manual en Github (pestania 'Actions')
+    workflow_dispatch:
+
+jobs:
+    # 1er job: Compila y ejecuta las pruebas desarrolladas para la API
+    test-api:
+        # La primera linea es para el evento 'push' y la segunda para 'pull_request'
+        if: >-
+            (github.ref_name == 'api' || github.ref_name == 'dev' || github.ref_name == 'main') ||
+            (github.base_ref == 'api' || github.base_ref == 'dev' || github.base_ref == 'main')
+
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Clonar el codigo del repositorio
+              uses: actions/checkout@v7
+
+            - name: Configurar .NET
+              uses: actions/setup-dotnet@v6
+              with:
+                  global-json-file: ./api/global.json
+            
+            - name: Restaurar dependencias API
+              working-directory: ./api
+              run: dotnet restore Api.slnx
+
+            - name: Verificar formato API
+              working-directory: ./api
+              run: dotnet format Api.slnx --verify-no-changes --no-restore
+
+            - name: Compilar API
+              working-directory: ./api
+              run: dotnet build Api.slnx --configuration Release --no-restore
+
+            - name: Ejecutar las pruebas de la API
+              working-directory: ./api
+              run: dotnet test Api.slnx --configuration Release --no-build
+
