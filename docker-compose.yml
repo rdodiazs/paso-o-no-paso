@@ -1,0 +1,17 @@
+services:
+    api-paso:
+        build:
+            context: ./api
+            dockerfile: Dockerfile
+        image: api-paso:latest
+        container_name: api-paso
+        hostname: api
+        ports:
+            - "5077:5077"
+        restart: unless-stopped
+
+networks:
+    paso-network:
+        driver: bridge
+        name: paso-network
+
